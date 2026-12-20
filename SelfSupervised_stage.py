@@ -8,7 +8,7 @@ class TeacherModel(nn.Module):
     def __init__(self, weights_file):
         super(TeacherModel, self).__init__()
 
-        self.Teacher = deeplabv3_resnet50(weights=None, num_classes=151)
+        self.Teacher = deeplabv3_resnet50(weights=None, num_classes=151, aux_loss = True)
         ckpt = torch.load(weights_file, map_location=torch.device('cpu'))
         self.Teacher.load_state_dict(ckpt["model_state_dict"])
         self.Teacher.eval()
